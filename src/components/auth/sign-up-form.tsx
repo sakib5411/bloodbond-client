@@ -47,6 +47,8 @@ export function SignUpForm() {
         setUploading(false);
       }
 
+      // bloodGroup/district/upazila are BetterAuth additionalFields; the client
+      // type does not infer them from the Express server, so cast the payload.
       const result = await authClient.signUp.email({
         name: form.name,
         email: form.email,
@@ -55,7 +57,7 @@ export function SignUpForm() {
         bloodGroup: form.bloodGroup,
         district,
         upazila: form.upazila,
-      });
+      } as unknown as { name: string; email: string; password: string; image?: string });
 
       if (result.error) {
         toast.error(result.error.message ?? "Could not create your account");

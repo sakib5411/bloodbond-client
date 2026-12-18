@@ -77,7 +77,9 @@ export function DonationsTable({
               <tr key={donation.id} className="hover:bg-cream-50">
                 <td className="table-td">
                   <p className="font-semibold text-ink-900">{donation.recipientName}</p>
-                  <p className="text-xs text-ink-400">by {donation.requesterName}</p>
+                  {mode === "all" ? (
+                    <p className="text-xs text-ink-400">by {donation.requesterName}</p>
+                  ) : null}
                 </td>
                 <td className="table-td">
                   <p>{donation.recipientUpazila}</p>

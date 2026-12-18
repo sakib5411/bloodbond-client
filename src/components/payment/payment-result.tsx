@@ -17,6 +17,7 @@ export function PaymentSuccess() {
   useEffect(() => {
     const sessionId = params.get("session_id");
     if (!sessionId) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setState("error");
       setMessage("Missing payment reference.");
       return;

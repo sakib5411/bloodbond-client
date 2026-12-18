@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ClipboardPlus, Info, Send } from "lucide-react";
+import { ArrowLeft, Info, Send } from "lucide-react";
 import { toast } from "sonner";
 import { apiSend } from "@/lib/api";
 import { useAuth } from "@/components/providers/auth-provider";

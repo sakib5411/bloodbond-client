@@ -21,7 +21,7 @@ export async function getToken(): Promise<string | null> {
   }
 }
 
-async function request<T, M>(
+async function request<T, M = unknown>(
   path: string,
   init: RequestInit = {},
   withAuth = true

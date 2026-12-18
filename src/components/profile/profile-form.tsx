@@ -29,6 +29,8 @@ export function ProfileForm() {
   useEffect(() => {
     const source = data ?? user;
     if (source) {
+      // Form starts from the asynchronously loaded profile.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setForm({
         name: source.name,
         bloodGroup: (source.bloodGroup ?? "O+") as BloodGroup,

@@ -35,6 +35,8 @@ export function useApi<T>(path: string | null, deps: unknown[] = []): UseApiResu
   }, [path, depsKey]);
 
   useEffect(() => {
+    // Fetch on mount / dependency change; state updates happen in the promise callbacks.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void refetch();
   }, [refetch]);
 

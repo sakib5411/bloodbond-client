@@ -31,7 +31,10 @@ export function Navbar() {
   const [menu, setMenu] = useState(false);
   const dropdown = useRef<HTMLDivElement>(null);
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const close = (event: MouseEvent) => {

@@ -12,7 +12,7 @@ import { Spinner } from "@/components/ui/loaders";
 
 export function FundingPanel() {
   const [page, setPage] = useState(1);
-  const { data, loading, error, refetch } = useApi<{ data: Fund[]; meta: PaginationMeta }>(
+  const { data, loading, error } = useApi<{ data: Fund[]; meta: PaginationMeta }>(
     `/api/funds?page=${page}&limit=10`
   );
   const [open, setOpen] = useState(false);

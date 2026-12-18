@@ -31,6 +31,8 @@ export function EditDonationForm({ id }: { id: string }) {
 
   useEffect(() => {
     if (!data) return;
+    // Prefill once the request arrives from the API.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDistrict(data.recipientDistrict);
     setForm({
       recipientName: data.recipientName,
