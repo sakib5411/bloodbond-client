@@ -56,6 +56,7 @@ export interface Fund {
   amount: number;
   currency: string;
   transactionId: string;
+  gateway?: "stripe" | "sslcommerz";
   paymentStatus: "paid";
   paidAt: string;
 }
@@ -65,6 +66,7 @@ export interface PaginationMeta {
   page: number;
   limit: number;
   totalPages: number;
+  totalAmount?: number;
 }
 
 export interface MonthPoint {

@@ -52,9 +52,9 @@ export function FundingPanel() {
         <div className="dash-card">
           <p className="text-xs font-semibold tracking-wide text-ink-500 uppercase">Total contributions</p>
           <p className="font-display mt-2 text-2xl font-semibold text-ink-900">
-            ৳ {formatMoney(data?.data.reduce((sum, fund) => sum + fund.amount, 0) ?? 0)}+
+            ৳ {formatMoney(data?.meta.totalAmount ?? 0)}
           </p>
-          <p className="mt-1 text-[11px] text-ink-400">Across {total} recorded funds</p>
+          <p className="mt-1 text-[11px] text-ink-400">Verified funds · {total} contributions</p>
         </div>
         <div className="dash-card">
           <p className="text-xs font-semibold tracking-wide text-ink-500 uppercase">Payment method</p>
