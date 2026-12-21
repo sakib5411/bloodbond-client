@@ -20,6 +20,7 @@ const AuthContext = createContext<AuthContextValue>({
 export function AuthProvider({ children }: { children: ReactNode }) {
   const { data, isPending, refetch } = authClient.useSession();
   const [profile, setProfile] = useState<SessionUser | null>(null);
+  const [profileResolvedId, setProfileResolvedId] = useState<string | null>(null);
 
   const sessionUser = (data?.user as unknown as SessionUser | undefined) ?? null;
 
@@ -30,14 +31,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!sessionUser) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setProfile(null);
+      setProfileResolvedId(null);
       return;
     }
     apiGet<SessionUser>("/api/users/me")
       .then((payload) => {
-        if (!cancelled) setProfile(payload.data);
+        if (!cancelled) {
+          setProfile(payload.data);
+          setProfileResolvedId(sessionUser.id);
+        }
       })
       .catch(() => {
-        if (!cancelled) setProfile(null);
+        if (!cancelled) {
+          setProfile(null);
+          setProfileResolvedId(sessionUser.id);
+        }
       });
     return () => {
       cancelled = true;
@@ -45,14 +53,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [sessionUser?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const user: SessionUser | null = sessionUser
-    ? { ...sessionUser, ...(profile?.id ? profile : {}) }
+    ? { ...sessionUser, ...(profile?.id === sessionUser.id ? profile : {}) }
     : null;
+
+  // Wait for the Mongo profile before any guard decides on a route. Without
+  // this, a hard reload on a role-gated page can see role === undefined and
+  // redirect even though the user is signed in.
+  const loading = isPending || (sessionUser !== null && profileResolvedId !== sessionUser.id);
 
   return (
     <AuthContext.Provider
       value={{
         user,
-        loading: isPending,
+        loading,
         refresh: async () => {
           await refetch();
         },
