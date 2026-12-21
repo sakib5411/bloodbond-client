@@ -9,7 +9,50 @@ interface Message {
   text: string;
 }
 
-const STARTERS = ["Who can donate blood?", "How should I prepare?", "What happens after donating?"];
+const STARTERS = [
+  "Who can donate blood?",
+  "How should I prepare?",
+  "What happens during donation?",
+  "What happens after donating?",
+];
+
+// The assistant must still answer when the API key is absent or the network
+// fails, so the same core knowledge is kept on the client as a fallback.
+const LOCAL_ANSWERS: Array<{ keywords: string[]; answer: string }> = [
+  {
+    keywords: ["eligible", "can i donate", "requirement", "qualification", "age", "weight"],
+    answer:
+      "Most healthy adults aged 18–65 who weigh at least 50 kg can donate whole blood. You should be in good health, not pregnant, and free from any condition your doctor says prevents donation. Please consult a healthcare professional to confirm you are eligible.",
+  },
+  {
+    keywords: ["prepare", "before", "eat", "drink", "fasting", "sleep"],
+    answer:
+      "Eat a light, iron-rich meal a few hours before donating, drink plenty of water, and get a good night's sleep. Avoid fatty food and alcohol on the day, bring a valid ID and wear a shirt with sleeves that roll up easily. Please consult a healthcare professional for personal advice.",
+  },
+  {
+    keywords: ["process", "how long", "steps", "happen", "needle", "during", "pain"],
+    answer:
+      "A quick health check comes first, then about 400–450 ml of blood is collected through a sterile needle, usually taking 8–10 minutes. The whole visit is typically 30–45 minutes. You may feel a small pinch, but donors often say it is less than expected. Please consult a healthcare professional for personal advice.",
+  },
+  {
+    keywords: ["after", "aftercare", "recover", "rest", "iron", "exercise"],
+    answer:
+      "Rest for 10–15 minutes afterwards, keep the bandage on for a few hours, and drink extra fluids. Avoid heavy exercise for 24 hours and eat iron-rich food. If you feel dizzy or unusual, contact the donation centre. Please consult a healthcare professional for personal advice.",
+  },
+  {
+    keywords: ["blood group", "type", "compatible", "o positive", "universal"],
+    answer:
+      "There are eight common blood groups: A+, A-, B+, B-, AB+, AB-, O+ and O-. O-negative is the universal red-cell donor type, while AB-positive can receive red cells from all groups. Your exact compatibility should always be confirmed by a blood bank. Please consult a healthcare professional for personal advice.",
+  },
+];
+
+const DEFAULT_ANSWER =
+  "I can help with donor eligibility, preparation, the donation process and aftercare. For example, ask me 'Who can donate blood?' or 'How should I prepare?'. For personal medical advice, please consult a healthcare professional.";
+
+function offlineAnswer(question: string): string {
+  const lower = question.toLowerCase();
+  return LOCAL_ANSWERS.find((entry) => entry.keywords.some((word) => lower.includes(word)))?.answer ?? DEFAULT_ANSWER;
+}
 
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
@@ -31,12 +74,12 @@ export function ChatWidget() {
     try {
       const payload = await apiSend<{ answer: string }>("/api/chat", { message: question });
       setMessages((current) => [...current, { role: "bot", text: payload.data.answer }]);
-    } catch (error) {
+    } catch {
       setMessages((current) => [
         ...current,
         {
           role: "bot",
-          text: error instanceof Error ? error.message : "I could not answer just now. Please try again.",
+          text: `${offlineAnswer(question)} (Offline answer — the AI service is unavailable right now.)`,
         },
       ]);
     } finally {
@@ -99,6 +142,9 @@ export function ChatWidget() {
               ))}
             </div>
           ) : null}
+          <p className="px-3 pb-1 text-[10px] leading-snug text-ink-400">
+            General information only — please consult a healthcare professional for personal medical advice.
+          </p>
           <form onSubmit={onSubmit} className="flex items-center gap-2 p-3">
             <input
               value={input}
