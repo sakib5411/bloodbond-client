@@ -15,14 +15,18 @@ export function PaymentSuccess() {
   const [message, setMessage] = useState("");
 
   useEffect(() => {
+    const tranId = params.get("tran_id");
     const sessionId = params.get("session_id");
-    if (!sessionId) {
+    if (!tranId && !sessionId) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setState("error");
       setMessage("Missing payment reference.");
       return;
     }
-    apiGet<Fund | null>(`/api/funds/confirm?session_id=${encodeURIComponent(sessionId)}`)
+    const endpoint = tranId
+      ? `/api/funds/ssl/confirm?tran_id=${encodeURIComponent(tranId)}&val_id=${encodeURIComponent(params.get("val_id") ?? "")}`
+      : `/api/funds/confirm?session_id=${encodeURIComponent(sessionId!)}`;
+    apiGet<Fund | null>(endpoint)
       .then((payload) => {
         setFund(payload.data);
         setState("done");

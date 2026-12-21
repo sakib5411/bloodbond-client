@@ -17,12 +17,13 @@ export function FundingPanel() {
   );
   const [open, setOpen] = useState(false);
   const [amount, setAmount] = useState(1000);
+  const [gateway, setGateway] = useState<"sslcommerz" | "stripe">("sslcommerz");
   const [busy, setBusy] = useState(false);
 
   async function checkout() {
     setBusy(true);
     try {
-      const payload = await apiSend<{ url: string }>("/api/funds/checkout", { amount });
+      const payload = await apiSend<{ url: string }>("/api/funds/checkout", { amount, gateway });
       window.location.href = payload.data.url;
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not start checkout");
@@ -57,8 +58,8 @@ export function FundingPanel() {
         </div>
         <div className="dash-card">
           <p className="text-xs font-semibold tracking-wide text-ink-500 uppercase">Payment method</p>
-          <p className="mt-2 font-display text-2xl font-semibold text-ink-900">Stripe</p>
-          <p className="mt-1 text-[11px] text-ink-400">Secure global checkout</p>
+          <p className="mt-2 font-display text-2xl font-semibold text-ink-900">SSLCommerz</p>
+          <p className="mt-1 text-[11px] text-ink-400">Local banks, cards &amp; mobile wallets (Stripe optional)</p>
         </div>
         <div className="dash-card">
           <p className="text-xs font-semibold tracking-wide text-ink-500 uppercase">Your impact</p>
@@ -108,7 +109,28 @@ export function FundingPanel() {
               <HandCoins className="h-5 w-5" />
             </span>
             <h2 className="h3 mt-4">Give to the community fund</h2>
-            <p className="mt-2 text-sm text-ink-600">Choose an amount in BDT. Payment is handled securely by Stripe.</p>
+            <p className="mt-2 text-sm text-ink-600">Choose an amount in BDT and a secure payment gateway.</p>
+            <div className="mt-4">
+              <span className="label">Payment gateway</span>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                {([
+                  ["sslcommerz", "SSLCommerz", "Bangladesh"],
+                  ["stripe", "Stripe", "International"],
+                ] as const).map(([value, label, hint]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => setGateway(value)}
+                    className={`rounded-xl border px-3 py-2 text-left transition ${gateway === value
+                      ? "border-blood-500 bg-blood-50"
+                      : "border-ink-200 bg-white hover:border-blood-300"}`}
+                  >
+                    <span className="block text-sm font-semibold text-ink-900">{label}</span>
+                    <span className="block text-[11px] text-ink-500">{hint}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
             <div className="mt-5">
               <label className="label" htmlFor="fund-amount">Amount (BDT)</label>
               <input

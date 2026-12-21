@@ -21,7 +21,7 @@ Make it effortless to find a matching donor, publish a donation request, coordin
 - Admin: user management (block/unblock, make volunteer/admin) and full request management.
 - Volunteer: read all requests and update status only.
 - Profile page with edit/save toggle and a permanently read-only email field.
-- Funding page with Stripe Checkout plus success/cancel pages.
+- Funding page with SSLCommerz (default) or Stripe checkout plus success/cancel pages.
 - Reload-safe private routes and charts, animations, loading/error/not-found states.
 
 ## Getting started
@@ -58,7 +58,7 @@ Only public configuration lives here. Secrets stay on the server.
 | `/donation-requests/[id]` | private | Details + donate modal |
 | `/search` | public | Donor search + PDF download |
 | `/sign-in`, `/sign-up` | public | Authentication |
-| `/funding` | private | Funding ledger + Stripe checkout |
+| `/funding` | private | Funding ledger + SSLCommerz / Stripe checkout |
 | `/payment/success`, `/payment/cancel` | private | Payment results |
 | `/dashboard` | private | Role-aware home with stats and charts |
 | `/dashboard/profile` | private | Editable profile |
