@@ -58,7 +58,7 @@ Only public configuration lives here. Secrets stay on the server.
 | `/donation-requests/[id]` | private | Details + donate modal |
 | `/search` | public | Donor search + PDF download |
 | `/sign-in`, `/sign-up` | public | Authentication |
-| `/funding` | private | Funding ledger + SSLCommerz / Stripe checkout |
+| `/funding`, `/dashboard/funding` | private | Funding ledger + SSLCommerz / Stripe checkout |
 | `/payment/success`, `/payment/cancel` | private | Payment results |
 | `/dashboard` | private | Role-aware home with stats and charts |
 | `/dashboard/profile` | private | Editable profile |
@@ -69,3 +69,7 @@ Only public configuration lives here. Secrets stay on the server.
 | `/dashboard/all-users` | admin | User moderation |
 
 Demo admin (after `npm run seed` on the server): `admin@bloodbond.test` / `Admin@12345`.
+
+
+
+admin=sakibVAI5411/sakib5411@gmail.com
