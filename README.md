@@ -1,5 +1,21 @@
 # BloodBond — Client
 
+
+
+
+### 📦 Submission Details
+>
+> | Field | Value |
+> | --- | --- |
+> | **Admin email** | `admin@bloodbond.test` |
+> | **Admin password** | `Admin@12345` |
+> | **Front-end client Live Site Link** | https://bloodbond-client-neon.vercel.app |
+> | **Back-end server Live Site Link** | https://bloodbond-server-m7cp.vercel.app |
+> | **Client Side GitHub Repository Link** | https://github.com/sakib5411/bloodbond-client |
+> | **Server Side GitHub Repository Link** | https://github.com/sakib5411/bloodbond-server |
+
+---
+
 **Live site:** `https://bloodbond-client-neon.vercel.app`  
 **API:** `https://bloodbond-server-m7cp.vercel.app`  
 **Client repository:** https://github.com/sakib5411/bloodbond-client  
@@ -72,5 +88,3 @@ Only public configuration lives here. Secrets stay on the server.
 Demo admin (after `npm run seed` on the server): `admin@bloodbond.test` / `Admin@12345`.
 
 
-
-admin=sakibVAI5411/sakib5411@gmail.com
