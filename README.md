@@ -2,7 +2,8 @@
 
 **Live site:** `https://bloodbond-client-neon.vercel.app`  
 **API:** `https://bloodbond-server-m7cp.vercel.app`  
-**Server repository:** `https://github.com/<your-username>/bloodbond-server`
+**Client repository:** https://github.com/sakib5411/bloodbond-client  
+**Server repository:** https://github.com/sakib5411/bloodbond-server
 
 A Next.js App Router frontend for a blood donation platform that connects donors with people who need blood. Designed with a crimson-and-cream editorial theme, serif display headings, equal-height cards, generous spacing and a responsive sidebar dashboard.
 
