@@ -71,7 +71,7 @@ export function DashboardHome() {
               href={isDonor ? "/dashboard/my-donation-requests" : "/dashboard/all-blood-donation-request"}
               className="btn-outline btn-sm"
             >
-              {isDonor ? "View my all request" : "Manage all requests"}
+              {isDonor ? "View My All Requests" : "Manage all requests"}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

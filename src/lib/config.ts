@@ -2,5 +2,5 @@
 export const API_URL =
   process.env.NEXT_PUBLIC_API_URL ||
   (process.env.NODE_ENV === "production"
-    ? "https://bloodbond-server.onrender.com"
+    ? "https://bloodbond-server-m7cp.vercel.app"
     : "http://localhost:5000");

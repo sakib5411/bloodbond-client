@@ -28,7 +28,7 @@ const allLinks = [
   { href: "/dashboard/all-blood-donation-request", label: "All Requests", icon: ClipboardList, roles: ["volunteer", "admin"] },
   { href: "/dashboard/all-users", label: "All Users", icon: Users, roles: ["admin"] },
   { href: "/dashboard/profile", label: "My Profile", icon: UserCog, roles: ["donor", "volunteer", "admin"] },
-  { href: "/funding", label: "Funding", icon: HandCoins, roles: ["donor", "volunteer", "admin"] },
+  { href: "/dashboard/funding", label: "Funding", icon: HandCoins, roles: ["donor", "volunteer", "admin"] },
 ] as const;
 
 export function DashboardShell({ children }: { children: ReactNode }) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MoreHorizontal, Search, ShieldCheck, UserCheck, UserX } from "lucide-react";
 import { toast } from "sonner";
 import { apiSend } from "@/lib/api";
@@ -17,6 +17,23 @@ export function AllUsersPanel() {
   const [page, setPage] = useState(1);
   const [menu, setMenu] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (!menu) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenu(null);
+    };
+    const onClick = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (!target?.closest("[data-user-menu]")) setMenu(null);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onClick);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onClick);
+    };
+  }, [menu]);
   const query = new URLSearchParams({ page: String(page), limit: "10" });
   if (status) query.set("status", status);
   if (search) query.set("search", search);
@@ -109,7 +126,7 @@ export function AllUsersPanel() {
                     <td className="table-td"><RoleBadge role={user.role} /></td>
                     <td className="table-td"><UserStatusBadge status={user.status ?? "active"} /></td>
                     <td className="table-td">
-                      <div className="relative">
+                      <div className="relative" data-user-menu>
                         <button
                           type="button"
                           className="btn-outline btn-sm px-2.5"
